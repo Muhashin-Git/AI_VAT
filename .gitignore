@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Logs & local DB
+*.log
+db.sqlite3
+db.sqlite3-journal
+
+# IDEs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+cd d:\Others\AI_VAT\backend
+..\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+
+cd d:\Others\AI_VAT\frontend
+npm run dev
