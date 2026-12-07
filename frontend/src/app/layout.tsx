@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} ${plusJakartaSans.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body>{children}</body>

@@ -488,10 +488,11 @@ function UserGroupsContent() {
                   <span>{compact ? "Comfortable" : "Compact"}</span>
                 </button>
 
-                <div className="dg-col-picker" ref={colPickerRef}>
+                <div className={`dg-col-picker${colMenuOpen ? " open" : ""}`} ref={colPickerRef}>
                   <button
                     type="button"
-                    className="dg-tool-btn"
+                    className={`dg-tool-btn${colMenuOpen ? " active" : ""}`}
+                    aria-expanded={colMenuOpen}
                     onClick={() => setColMenuOpen((prev) => !prev)}
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -501,51 +502,49 @@ function UserGroupsContent() {
                     </svg>
                     <span>Columns</span>
                   </button>
-                  {colMenuOpen && (
-                    <div className="dg-col-menu">
-                      <div className="dg-col-menu-title">Toggle Columns</div>
-                      <label className="dg-col-option">
-                        <input
-                          type="checkbox"
-                          checked={visibleCols.slno}
-                          onChange={(e) =>
-                            setVisibleCols((c) => ({ ...c, slno: e.target.checked }))
-                          }
-                        />
-                        SL No
-                      </label>
-                      <label className="dg-col-option">
-                        <input
-                          type="checkbox"
-                          checked={visibleCols.desc}
-                          onChange={(e) =>
-                            setVisibleCols((c) => ({ ...c, desc: e.target.checked }))
-                          }
-                        />
-                        Description
-                      </label>
-                      <label className="dg-col-option">
-                        <input
-                          type="checkbox"
-                          checked={visibleCols.created}
-                          onChange={(e) =>
-                            setVisibleCols((c) => ({ ...c, created: e.target.checked }))
-                          }
-                        />
-                        Created
-                      </label>
-                      <label className="dg-col-option">
-                        <input
-                          type="checkbox"
-                          checked={visibleCols.updated}
-                          onChange={(e) =>
-                            setVisibleCols((c) => ({ ...c, updated: e.target.checked }))
-                          }
-                        />
-                        Last Updated
-                      </label>
-                    </div>
-                  )}
+                  <div className="dg-col-menu" aria-hidden={!colMenuOpen}>
+                    <div className="dg-col-menu-title">Toggle Columns</div>
+                    <label className="dg-col-option">
+                      <input
+                        type="checkbox"
+                        checked={visibleCols.slno}
+                        onChange={(e) =>
+                          setVisibleCols((c) => ({ ...c, slno: e.target.checked }))
+                        }
+                      />
+                      SL No
+                    </label>
+                    <label className="dg-col-option">
+                      <input
+                        type="checkbox"
+                        checked={visibleCols.desc}
+                        onChange={(e) =>
+                          setVisibleCols((c) => ({ ...c, desc: e.target.checked }))
+                        }
+                      />
+                      Description
+                    </label>
+                    <label className="dg-col-option">
+                      <input
+                        type="checkbox"
+                        checked={visibleCols.created}
+                        onChange={(e) =>
+                          setVisibleCols((c) => ({ ...c, created: e.target.checked }))
+                        }
+                      />
+                      Created
+                    </label>
+                    <label className="dg-col-option">
+                      <input
+                        type="checkbox"
+                        checked={visibleCols.updated}
+                        onChange={(e) =>
+                          setVisibleCols((c) => ({ ...c, updated: e.target.checked }))
+                        }
+                      />
+                      Last Updated
+                    </label>
+                  </div>
                 </div>
 
                 <button

@@ -198,17 +198,22 @@ function MenuTree({
                 </svg>
               </button>
 
-              {isExpanded && item.children && (
-                <div className="tree-children">
-                  <MenuTree
-                    items={item.children}
-                    level={item.level + 1}
-                    expandedSet={expandedSet}
-                    activeMenuId={activeMenuId}
-                    onToggle={onToggle}
-                    onSelectVirtualLeaf={onSelectVirtualLeaf}
-                    ancestors={currentPath}
-                  />
+              {item.children && (
+                <div
+                  className={`tree-children${isExpanded ? " is-open" : ""}`}
+                  aria-hidden={!isExpanded}
+                >
+                  <div className="tree-children-inner">
+                    <MenuTree
+                      items={item.children}
+                      level={item.level + 1}
+                      expandedSet={expandedSet}
+                      activeMenuId={activeMenuId}
+                      onToggle={onToggle}
+                      onSelectVirtualLeaf={onSelectVirtualLeaf}
+                      ancestors={currentPath}
+                    />
+                  </div>
                 </div>
               )}
             </li>
@@ -426,17 +431,19 @@ export function AppShell({
 
   if (loading) {
     return (
-      <div
-        style={{
-          minHeight: "100vh",
-          display: "grid",
-          placeItems: "center",
-          background: "var(--bg-page)",
-          color: "var(--text-muted)",
-          fontSize: "0.9rem",
-        }}
-      >
-        Loading AI VAT Suite...
+      <div className="app-loading-screen" role="status" aria-live="polite">
+        <div className="app-loading-card">
+          <div className="app-loading-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2L3 7v6c0 5.25 3.83 10.16 9 11 5.17-.84 9-5.75 9-11V7l-9-5z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <span className="app-loading-label">Loading AI VAT Suite</span>
+          <div className="app-loading-bar" aria-hidden="true">
+            <span />
+          </div>
+        </div>
       </div>
     );
   }
