@@ -1,5 +1,5 @@
-cd d:\Others\AI_VAT\backend
+cd G:\GitHub_Projects\AI_VAT\backend
 ..\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
 
-cd d:\Others\AI_VAT\frontend
+cd G:\GitHub_Projects\AI_VAT\frontend
 npm run dev

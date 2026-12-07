@@ -279,7 +279,11 @@ function UserGroupsContent() {
 
       <section className="group-workspace">
         {/* Left: Create / Modify Group Form */}
-        <div className="card">
+        <div className="card form-card">
+          <div className="card-top-stripe" aria-hidden="true">
+            <span className="stripe-green" />
+            <span className="stripe-crimson" />
+          </div>
           <div className="card-head">
             <div>
               <h2 className="card-title">

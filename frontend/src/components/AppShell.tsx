@@ -34,36 +34,7 @@ export function useAppShell() {
   return useContext(AppShellContext);
 }
 
-const THEMES = [
-  {
-    value: "emerald-navy",
-    label: "Emerald Navy",
-    desc: "Default corporate VAT theme",
-    swatchA: "#0c1a33",
-    swatchB: "#10b981",
-  },
-  {
-    value: "dark-executive",
-    label: "Dark Executive",
-    desc: "Low-glare dark workspace",
-    swatchA: "#0b1120",
-    swatchB: "#34d399",
-  },
-  {
-    value: "royal-indigo",
-    label: "Royal Indigo",
-    desc: "Modern FinTech indigo palette",
-    swatchA: "#312e81",
-    swatchB: "#6366f1",
-  },
-  {
-    value: "classic-light",
-    label: "Classic Light",
-    desc: "Bright minimal light sidebar",
-    swatchA: "#ffffff",
-    swatchB: "#059669",
-  },
-] as const;
+type ThemeMode = "bengal-emerald" | "light";
 
 function collectAllBranchIds(items: NavMenuItem[]): string[] {
   const ids: string[] = [];
@@ -293,9 +264,7 @@ export function AppShell({
   const [dynamicTitle, setDynamicTitle] = useState<string | null>(null);
   const [dynamicBreadcrumb, setDynamicBreadcrumb] = useState<string | null>(null);
 
-  const [theme, setTheme] = useState<string>("emerald-navy");
-  const [templateMenuOpen, setTemplateMenuOpen] = useState(false);
-  const templateRef = useRef<HTMLDivElement>(null);
+  const [theme, setTheme] = useState<ThemeMode>("bengal-emerald");
 
   const [toastMsg, setToastMsg] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
@@ -324,28 +293,23 @@ export function AppShell({
     });
 
     const savedCollapsed = localStorage.getItem("ai_vat_sidebar_collapsed") === "1";
-    const savedTheme = localStorage.getItem("ai_vat_ui_template") || "emerald-navy";
-    if (savedTheme === "emerald-navy") {
-      document.documentElement.removeAttribute("data-theme");
+    const rawSavedTheme = localStorage.getItem("ai_vat_ui_template");
+    const savedTheme: ThemeMode =
+      rawSavedTheme === "light" || rawSavedTheme === "classic-light"
+        ? "light"
+        : "bengal-emerald";
+    if (savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
     } else {
-      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.documentElement.removeAttribute("data-theme");
     }
+    localStorage.setItem("ai_vat_ui_template", savedTheme);
     queueMicrotask(() => {
       setCurrentDate(formattedDate);
       setTaxPeriod(formattedPeriod);
       setCollapsed(savedCollapsed);
       setTheme(savedTheme);
     });
-  }, []);
-
-  useEffect(() => {
-    function handleOutsideClick(e: MouseEvent) {
-      if (templateRef.current && !templateRef.current.contains(e.target as Node)) {
-        setTemplateMenuOpen(false);
-      }
-    }
-    document.addEventListener("click", handleOutsideClick);
-    return () => document.removeEventListener("click", handleOutsideClick);
   }, []);
 
   useEffect(() => {
@@ -400,16 +364,20 @@ export function AppShell({
     });
   }
 
-  function handleApplyTheme(themeValue: string, label: string) {
-    setTheme(themeValue);
-    if (themeValue === "emerald-navy") {
-      document.documentElement.removeAttribute("data-theme");
+  function handleToggleTheme() {
+    const nextTheme: ThemeMode = theme === "light" ? "bengal-emerald" : "light";
+    setTheme(nextTheme);
+    if (nextTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
     } else {
-      document.documentElement.setAttribute("data-theme", themeValue);
+      document.documentElement.removeAttribute("data-theme");
     }
-    localStorage.setItem("ai_vat_ui_template", themeValue);
-    setTemplateMenuOpen(false);
-    showToast(`Template switched to ${label}`);
+    localStorage.setItem("ai_vat_ui_template", nextTheme);
+    showToast(
+      nextTheme === "light"
+        ? "Switched to Light Mode"
+        : "Switched to Bengal Emerald"
+    );
   }
 
   async function handleLogout() {
@@ -432,12 +400,32 @@ export function AppShell({
   if (loading) {
     return (
       <div className="app-loading-screen" role="status" aria-live="polite">
+        <div className="app-vat-canvas" aria-hidden="true">
+          <div className="app-vat-artwork" />
+          <div className="app-vat-vignette" />
+          <div className="app-vat-watermark-taka">৳</div>
+          <div className="app-vat-orb app-vat-orb-emerald" />
+          <div className="app-vat-orb app-vat-orb-crimson" />
+        </div>
         <div className="app-loading-card">
           <div className="app-loading-emblem" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2L3 7v6c0 5.25 3.83 10.16 9 11 5.17-.84 9-5.75 9-11V7l-9-5z" />
-              <path d="M9 12l2 2 4-4" />
+            <svg viewBox="0 0 28 28" fill="none">
+              <path
+                d="M14 2.5L4.5 7.2V13.8C4.5 19.6 8.55 24.85 14 26C19.45 24.85 23.5 19.6 23.5 13.8V7.2L14 2.5Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M10.2 14.3L12.8 16.9L18.2 11.4"
+                stroke="#A7F3D0"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
+            <span className="brand-bd-dot" />
           </div>
           <span className="app-loading-label">Loading AI VAT Suite</span>
           <div className="app-loading-bar" aria-hidden="true">
@@ -460,6 +448,13 @@ export function AppShell({
           mobileOpen ? " mobile-nav-open" : ""
         }`}
       >
+        <div className="app-vat-canvas" aria-hidden="true">
+          <div className="app-vat-artwork" />
+          <div className="app-vat-vignette" />
+          <div className="app-vat-watermark-taka">৳</div>
+          <div className="app-vat-orb app-vat-orb-emerald" />
+          <div className="app-vat-orb app-vat-orb-crimson" />
+        </div>
         <div
           className="sidebar-backdrop"
           onClick={() => setMobileOpen(false)}
@@ -471,14 +466,27 @@ export function AppShell({
           <div className="sidebar-header">
             <Link href="/" className="brand-link">
               <div className="brand-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2L3 7v6c0 5.25 3.83 10.16 9 11 5.17-.84 9-5.75 9-11V7l-9-5z" />
-                  <path d="M9 12l2 2 4-4" />
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path
+                    d="M14 2.5L4.5 7.2V13.8C4.5 19.6 8.55 24.85 14 26C19.45 24.85 23.5 19.6 23.5 13.8V7.2L14 2.5Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M10.2 14.3L12.8 16.9L18.2 11.4"
+                    stroke="#A7F3D0"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
+                <span className="brand-bd-dot" />
               </div>
               <div className="brand-text">
                 <span className="brand-name">AI VAT Suite</span>
-                <span className="brand-sub">Tax &amp; Mushak ERP</span>
+                <span className="brand-sub">Bangladesh Mushak ERP</span>
               </div>
             </Link>
 
@@ -579,7 +587,7 @@ export function AppShell({
           <div className="sidebar-footer">
             <div className="sidebar-status">
               <div className="status-dot" aria-hidden="true" />
-              <span>PostgreSQL Connected &middot; Co #{user?.company_no ?? 1}</span>
+              <span>NBR Act 2012 &middot; Co #{user?.company_no ?? 1}</span>
             </div>
           </div>
         </aside>
@@ -587,6 +595,10 @@ export function AppShell({
         {/* Main Content Area */}
         <div className="main-wrapper">
           <header className="topbar">
+            <div className="topbar-accent" aria-hidden="true">
+              <span className="topbar-accent-green" />
+              <span className="topbar-accent-crimson" />
+            </div>
             <div className="topbar-left">
               <button
                 type="button"
@@ -608,73 +620,71 @@ export function AppShell({
             </div>
 
             <div className="topbar-meta">
-              <span className="meta-chip branch" title="Active Branch">
+              <span className="meta-chip branch" title={user?.branch_name || "Active Branch"}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 21h18" />
                   <path d="M5 21V7l8-4v18" />
                   <path d="M19 21V11l-6-4" />
                 </svg>
-                {user?.branch_name}
-              </span>
-              <span className="meta-chip period" title="Active Tax Period">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-                Tax Period: {taxPeriod}
+                <span className="meta-chip-text">{user?.branch_name}</span>
               </span>
             </div>
 
             <div className="topbar-right">
-              <div
-                ref={templateRef}
-                className={`template-switcher${templateMenuOpen ? " open" : ""}`}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={theme === "light"}
+                aria-label={
+                  theme === "light"
+                    ? "Switch to Bengal Emerald mode"
+                    : "Switch to Light mode"
+                }
+                title={
+                  theme === "light"
+                    ? "Switch to Bengal Emerald"
+                    : "Switch to Light Mode"
+                }
+                className={`theme-mode-switch${theme === "light" ? " is-light" : ""}`}
+                onClick={handleToggleTheme}
               >
-                <button
-                  type="button"
-                  className="template-btn"
-                  aria-haspopup="true"
-                  aria-expanded={templateMenuOpen}
-                  title="Change Dashboard Template"
-                  onClick={() => setTemplateMenuOpen((prev) => !prev)}
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                <span className="theme-switch-label">
+                  {theme === "light" ? "Light Mode" : "Bengal Emerald"}
+                </span>
+                <span className="theme-switch-track" aria-hidden="true">
+                  <svg
+                    className="theme-switch-icon moon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                   </svg>
-                  <span>Template</span>
-                </button>
-
-                <div className="template-menu" role="menu">
-                  <div className="template-menu-title">Choose UI Template</div>
-                  {THEMES.map((t) => (
-                    <button
-                      key={t.value}
-                      type="button"
-                      className={`template-option${theme === t.value ? " active" : ""}`}
-                      role="menuitem"
-                      onClick={() => handleApplyTheme(t.value, t.label)}
-                    >
-                      <span className="swatch-pair">
-                        <i style={{ background: t.swatchA }} />
-                        <i style={{ background: t.swatchB }} />
-                      </span>
-                      <span className="template-option-meta">
-                        <span>{t.label}</span>
-                        <small>{t.desc}</small>
-                      </span>
-                      <svg className="template-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </button>
-                  ))}
-                </div>
-              </div>
+                  <svg
+                    className="theme-switch-icon sun"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <line x1="12" y1="2" x2="12" y2="4.5" />
+                    <line x1="12" y1="19.5" x2="12" y2="22" />
+                    <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+                    <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+                    <line x1="2" y1="12" x2="4.5" y2="12" />
+                    <line x1="19.5" y1="12" x2="22" y2="12" />
+                    <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+                    <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+                  </svg>
+                  <span className="theme-switch-thumb" />
+                </span>
+              </button>
 
               <div
                 className="user-chip"

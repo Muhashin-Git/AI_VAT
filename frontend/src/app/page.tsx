@@ -18,7 +18,19 @@ function DashboardContent() {
   return (
     <>
       <section className="welcome-banner">
+        <div className="card-top-stripe" aria-hidden="true">
+          <span className="stripe-green" />
+          <span className="stripe-crimson" />
+        </div>
         <div className="banner-text">
+          <div className="banner-kicker">
+            <span className="banner-flag" aria-hidden="true">
+              <span className="banner-flag-dot" />
+            </span>
+            <span className="bn-text">মূসক</span>
+            <span className="banner-kicker-sep" aria-hidden="true" />
+            <span>NBR VAT &amp; SD Act, 2012 &middot; Live Compliance</span>
+          </div>
           <h2>Welcome back, {user?.full_name}</h2>
           <p>
             Here is the live VAT compliance summary for <strong>{user?.branch_name}</strong>.
@@ -130,11 +142,11 @@ function DashboardContent() {
             </div>
             <div className="chart-legend">
               <span>
-                <i className="legend-dot" style={{ background: "#10b981" }} />
+                <i className="legend-dot output" />
                 Output VAT
               </span>
               <span>
-                <i className="legend-dot" style={{ background: "#0ea5e9" }} />
+                <i className="legend-dot input" />
                 Input VAT
               </span>
             </div>

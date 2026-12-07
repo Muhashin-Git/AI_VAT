@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Soft Modern Porcelain-Mint Daylight Base -->
+    <linearGradient id="light-bg-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#edf6f2" />
+      <stop offset="45%" stop-color="#f5faf8" />
+      <stop offset="80%" stop-color="#eaf4ef" />
+      <stop offset="100%" stop-color="#e3f0ea" />
+    </linearGradient>
+
+    <!-- Soft Ambient Emerald & Subtle Heritage Crimson Halos -->
+    <radialGradient id="light-glow-emerald" cx="15%" cy="16%" r="52%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#006a4e" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#edf6f2" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="light-glow-crimson" cx="48%" cy="50%" r="28%">
+      <stop offset="0%" stop-color="#d62839" stop-opacity="0.09" />
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.025" />
+      <stop offset="100%" stop-color="#f5faf8" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="light-glow-teal" cx="85%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.13" />
+      <stop offset="52%" stop-color="#059669" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#e3f0ea" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Delicate Architectural Ledger Grid -->
+    <pattern id="light-vat-grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="#006a4e" stroke-opacity="0.065" stroke-width="1" />
+      <circle cx="0" cy="0" r="1.3" fill="#006a4e" fill-opacity="0.14" />
+    </pattern>
+
+    <!-- Subtle Frosted Card Fill for Floating VAT Wireframes -->
+    <linearGradient id="light-glass-sheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#d1fae5" stop-opacity="0.28" />
+    </linearGradient>
+
+    <linearGradient id="light-glass-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#006a4e" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Skyline Gradient -->
+    <linearGradient id="light-skyline-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#006a4e" stop-opacity="0.16" />
+      <stop offset="68%" stop-color="#059669" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#006a4e" stop-opacity="0.03" />
+    </linearGradient>
+
+    <!-- Banknote Security Guilloche Wave -->
+    <linearGradient id="light-guilloche" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#006a4e" stop-opacity="0.03" />
+      <stop offset="28%" stop-color="#006a4e" stop-opacity="0.2" />
+      <stop offset="64%" stop-color="#059669" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#006a4e" stop-opacity="0.04" />
+    </linearGradient>
+
+    <linearGradient id="light-bar-accent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#006a4e" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base Atmospheric Fill -->
+  <rect width="1920" height="1080" fill="url(#light-bg-base)" />
+  <rect width="1920" height="1080" fill="url(#light-vat-grid)" />
+  <rect width="1920" height="1080" fill="url(#light-glow-emerald)" />
+  <rect width="1920" height="1080" fill="url(#light-glow-crimson)" />
+  <rect width="1920" height="1080" fill="url(#light-glow-teal)" />
+
+  <!-- Fiscal Guilloche Security Waves -->
+  <g fill="none" stroke="url(#light-guilloche)" stroke-width="1.3">
+    <path d="M-80 735 C 250 615, 560 855, 920 715 C 1280 575, 1580 795, 2000 655" />
+    <path d="M-80 758 C 260 638, 570 878, 930 738 C 1290 598, 1590 818, 2000 678" stroke-opacity="0.82" />
+    <path d="M-80 781 C 270 661, 580 901, 940 761 C 1300 621, 1600 841, 2000 701" stroke-opacity="0.64" />
+    <path d="M-80 804 C 280 684, 590 924, 950 784 C 1310 644, 1610 864, 2000 724" stroke-opacity="0.48" />
+    <path d="M-80 235 C 340 135, 680 315, 1080 185 C 1420 75, 1680 225, 2000 135" stroke-opacity="0.48" />
+    <path d="M-80 258 C 340 158, 680 338, 1080 208 C 1420 98, 1680 248, 2000 158" stroke-opacity="0.32" />
+  </g>
+
+  <!-- Subtle Geometric Bangladesh Heritage Emblem Ring -->
+  <g transform="translate(935, 520)" opacity="0.42">
+    <circle cx="0" cy="0" r="248" fill="none" stroke="#006a4e" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="5 9" />
+    <circle cx="0" cy="0" r="196" fill="none" stroke="#059669" stroke-opacity="0.32" stroke-width="1" />
+    <circle cx="0" cy="0" r="134" fill="#d62839" fill-opacity="0.1" stroke="#d62839" stroke-opacity="0.22" stroke-width="1.1" />
+    <polygon points="0,-248 7,-234 0,-220 -7,-234" fill="#006a4e" fill-opacity="0.5" />
+    <polygon points="0,248 7,234 0,220 -7,234" fill="#006a4e" fill-opacity="0.5" />
+    <polygon points="-248,0 -234,7 -220,0 -234,-7" fill="#006a4e" fill-opacity="0.5" />
+    <polygon points="248,0 234,7 220,0 234,-7" fill="#006a4e" fill-opacity="0.5" />
+  </g>
+
+  <!-- Floating Translucent Mushak 6.3 Tax Invoice Wireframe -->
+  <g transform="translate(865, 92) rotate(-4)" opacity="0.72">
+    <rect x="0" y="0" width="296" height="212" rx="18" fill="url(#light-glass-sheet)" stroke="url(#light-glass-stroke)" stroke-width="1.3" />
+    <rect x="20" y="20" width="120" height="24" rx="7" fill="#006a4e" fill-opacity="0.12" stroke="#006a4e" stroke-opacity="0.24" stroke-width="0.9" />
+    <text x="32" y="36" fill="#006a4e" fill-opacity="0.82" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">MUSHAK 6.3</text>
+    <rect x="206" y="20" width="70" height="24" rx="12" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-opacity="0.28" stroke-width="0.9" />
+    <text x="220" y="36" fill="#047857" fill-opacity="0.88" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">15% VAT</text>
+    <line x1="20" y1="58" x2="276" y2="58" stroke="#006a4e" stroke-opacity="0.15" stroke-width="1" />
+    <rect x="20" y="72" width="142" height="8" rx="4" fill="#006a4e" fill-opacity="0.14" />
+    <text x="222" y="80" fill="#006a4e" fill-opacity="0.72" font-family="system-ui, sans-serif" font-size="11" font-weight="700">৳ 1,25,000</text>
+    <rect x="20" y="96" width="118" height="8" rx="4" fill="#006a4e" fill-opacity="0.1" />
+    <text x="229" y="104" fill="#047857" fill-opacity="0.65" font-family="system-ui, sans-serif" font-size="11" font-weight="600">৳ 18,750</text>
+    <rect x="20" y="120" width="154" height="8" rx="4" fill="#006a4e" fill-opacity="0.1" />
+    <rect x="218" y="119" width="58" height="9" rx="4.5" fill="#10b981" fill-opacity="0.22" />
+    <line x1="20" y1="145" x2="276" y2="145" stroke="#006a4e" stroke-opacity="0.14" stroke-dasharray="4 4" stroke-width="1" />
+    <circle cx="44" cy="178" r="16" fill="#059669" fill-opacity="0.12" stroke="#006a4e" stroke-opacity="0.45" stroke-width="1.3" />
+    <path d="M37 178 L42 183 L52 172" fill="none" stroke="#006a4e" stroke-opacity="0.82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="72" y="175" fill="#006a4e" fill-opacity="0.72" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">e-BIN VERIFIED</text>
+    <rect x="72" y="182" width="118" height="7" rx="3.5" fill="#006a4e" fill-opacity="0.12" />
+  </g>
+
+  <!-- Floating Translucent Input/Output VAT Chart Card -->
+  <g transform="translate(890, 742) rotate(3)" opacity="0.68">
+    <rect x="0" y="0" width="290" height="168" rx="16" fill="url(#light-glass-sheet)" stroke="url(#light-glass-stroke)" stroke-width="1.2" />
+    <text x="20" y="30" fill="#006a4e" fill-opacity="0.72" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">INPUT / OUTPUT VAT (৳)</text>
+    <rect x="26" y="102" width="22" height="44" rx="5" fill="url(#light-bar-accent)" />
+    <rect x="62" y="84" width="22" height="62" rx="5" fill="url(#light-bar-accent)" />
+    <rect x="98" y="90" width="22" height="56" rx="5" fill="url(#light-bar-accent)" />
+    <rect x="134" y="64" width="22" height="82" rx="5" fill="url(#light-bar-accent)" />
+    <rect x="170" y="72" width="22" height="74" rx="5" fill="url(#light-bar-accent)" />
+    <rect x="206" y="48" width="22" height="98" rx="5" fill="url(#light-bar-accent)" />
+    <rect x="242" y="58" width="22" height="88" rx="5" fill="url(#light-bar-accent)" />
+    <polyline points="37,94 73,76 109,83 145,56 181,64 217,40 253,50" fill="none" stroke="#006a4e" stroke-opacity="0.58" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="217" cy="40" r="4.5" fill="#059669" />
+  </g>
+
+  <!-- Modern Dhaka Financial District & Jatiya Sangsad Architectural Horizon Silhouette -->
+  <g transform="translate(0, 800)" fill="url(#light-skyline-grad)" stroke="#006a4e" stroke-opacity="0.18" stroke-width="1.15">
+    <rect x="28" y="135" width="54" height="150" rx="2" />
+    <rect x="92" y="94" width="46" height="191" rx="2" />
+    <rect x="148" y="148" width="60" height="137" rx="2" />
+    <path d="M218 285 L218 72 L248 50 L278 72 L278 285 Z" />
+    <rect x="290" y="118" width="54" height="167" rx="2" />
+    <rect x="354" y="158" width="68" height="127" rx="2" />
+
+    <!-- Jatiya Sangsad Bhaban Geometric Monumental Form -->
+    <g transform="translate(455, 78)">
+      <rect x="0" y="80" width="80" height="127" />
+      <rect x="80" y="34" width="176" height="173" />
+      <rect x="256" y="80" width="80" height="127" />
+      <polygon points="168,66 138,124 198,124" fill="#edf6f2" fill-opacity="0.88" stroke="#006a4e" stroke-opacity="0.28" stroke-width="1.3" />
+      <circle cx="40" cy="134" r="20" fill="#edf6f2" fill-opacity="0.88" stroke="#006a4e" stroke-opacity="0.26" stroke-width="1.2" />
+      <circle cx="296" cy="134" r="20" fill="#edf6f2" fill-opacity="0.88" stroke="#006a4e" stroke-opacity="0.26" stroke-width="1.2" />
+      <rect x="146" y="144" width="44" height="62" fill="#edf6f2" fill-opacity="0.8" />
+    </g>
+
+    <rect x="826" y="144" width="58" height="141" rx="2" />
+    <rect x="894" y="108" width="50" height="177" rx="2" />
+    <rect x="954" y="156" width="74" height="129" rx="2" />
+    <path d="M1040 285 L1040 100 L1088 120 L1088 285 Z" />
+    <rect x="1102" y="146" width="60" height="139" rx="2" />
+    <rect x="1174" y="166" width="68" height="119" rx="2" />
+    <rect x="1254" y="126" width="52" height="159" rx="2" />
+    <rect x="1690" y="114" width="56" height="171" rx="2" />
+    <rect x="1758" y="84" width="64" height="201" rx="2" />
+    <rect x="1834" y="138" width="58" height="147" rx="2" />
+  </g>
+</svg>
