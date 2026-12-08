@@ -9,7 +9,6 @@ AI-powered VAT Management System built with a **FastAPI** backend (Python) and a
 AI_VAT/
 ├── backend/              # FastAPI API, SQLAlchemy 2.0, Alembic, PostgreSQL
 ├── frontend/             # Next.js App Router, TypeScript, Tailwind CSS
-├── legacy_django/        # Archived initial Django prototype
 └── docker-compose.yml    # Optional local Docker setup
 ```
 
