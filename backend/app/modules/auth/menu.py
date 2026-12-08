@@ -79,9 +79,9 @@ NAV_MENU: list[dict] = [
                         "title": "Setup",
                         "level": 3,
                         "children": [
-                            {"id": "vat-company-setup", "title": "Company Setup", "level": 4},
-                            {"id": "vat-currency-setup", "title": "Currency Setup", "level": 4},
-                            {"id": "vat-items-setup", "title": "Items Setup [Raw Materials/Product/Packing Material]", "level": 4},
+                            {"id": "vat-company-setup", "title": "Company Setup", "level": 4, "href": "/vat/company-setup"},
+                            {"id": "vat-currency-setup", "title": "Currency Setup", "level": 4, "href": "/vat/currency-setup"},
+                            {"id": "vat-items-setup", "title": "Items Setup [Raw Materials/Product/Packing Material]", "level": 4, "href": "/vat/item-setup"},
                             {"id": "vat-item-info", "title": "Item Information", "level": 4},
                             {"id": "vat-raw-pack-alloc", "title": "Raw / Packing Materials Allocation", "level": 4},
                             {"id": "vat-supplier-setup", "title": "Supplier Setup", "level": 4},

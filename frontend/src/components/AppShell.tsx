@@ -439,7 +439,7 @@ export function AppShell({
   const effectiveActiveId = selectedVirtualId || activeMenuId;
   const effectiveTitle = dynamicTitle || headerTitle;
   const effectiveBreadcrumb =
-    dynamicBreadcrumb || headerBreadcrumb || `AI VAT Management System · ${currentDate}`;
+    dynamicBreadcrumb || headerBreadcrumb || `AI VAT Suite · ${currentDate}`;
 
   return (
     <AppShellContext.Provider value={{ user, currentDate, taxPeriod, showToast }}>
