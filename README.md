@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # AI_VAT Monorepo (FastAPI + Next.js)
 
 AI-powered VAT Management System built with a **FastAPI** backend (Python) and a **Next.js** frontend (TypeScript + Tailwind CSS).
@@ -29,5 +28,3 @@ npm run dev
 ```
 - Web App: `http://localhost:3000`
 =======
-# AI_VAT
->>>>>>> 41eb3b28ec733e814cf9f7cbb39cd8b1ba1fd5ff
