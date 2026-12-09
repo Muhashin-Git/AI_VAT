@@ -59,6 +59,63 @@ export interface UserGroupPayload {
   active_status: boolean;
 }
 
+export interface LookupMst {
+  lookup_no: number;
+  lookup_name: string;
+  description: string | null;
+  lookup_flag: string;
+  active_status: number | null;
+  entered_by: number | null;
+  entry_timestamp: string | null;
+  updated_by: number | null;
+  update_timestamp: string | null;
+  company_no: number;
+  child_count: number;
+  active_child_count: number;
+}
+
+export interface LookupMstPayload {
+  lookup_name: string;
+  description: string | null;
+  lookup_flag: string;
+  active_status: boolean;
+}
+
+export interface LookupChd {
+  lookupchd_no: number;
+  lookup_no: number | null;
+  chd_name: string;
+  minval: string | number | null;
+  maxval: string | number | null;
+  sl_no: number | null;
+  chd_flg: string | null;
+  value_type: string | null;
+  chd_code: string | null;
+  description: string | null;
+  active_status: number | null;
+  entered_by: number | null;
+  entry_timestamp: string | null;
+  updated_by: number | null;
+  update_timestamp: string | null;
+  company_no: number;
+}
+
+export interface LookupChdPayload {
+  chd_name: string;
+  chd_code: string | null;
+  sl_no: number | null;
+  minval: number | null;
+  maxval: number | null;
+  chd_flg: string | null;
+  value_type: string | null;
+  description: string | null;
+  active_status: boolean;
+}
+
+export interface LookupMstDetail extends LookupMst {
+  children: LookupChd[];
+}
+
 export interface VatCalcPayload {
   base_amount: number;
   sd_rate: number;

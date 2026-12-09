@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.modules.ai.router import router as ai_router
 from app.modules.auth.router import router as auth_router
+from app.modules.lookups.router import router as lookups_router
 from app.modules.users.router import router as users_router
 from app.modules.vat.router import router as vat_router
 
@@ -33,5 +34,6 @@ def health_check() -> dict[str, str]:
 
 app.include_router(auth_router, prefix=settings.API_V1_PREFIX)
 app.include_router(users_router, prefix=settings.API_V1_PREFIX)
+app.include_router(lookups_router, prefix=settings.API_V1_PREFIX)
 app.include_router(vat_router, prefix=settings.API_V1_PREFIX)
 app.include_router(ai_router, prefix=settings.API_V1_PREFIX)

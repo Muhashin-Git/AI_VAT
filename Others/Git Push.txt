@@ -14,3 +14,10 @@ git commit -m "Update project"
 git push
 
 =========== Pull ===========
+git pull
+
+========== For Live =============
+cd d:\Others\AI_VAT
+git add frontend/src/app/api/v1/[...path]/route.ts frontend/next.config.ts render.yaml
+git commit -m "Use runtime Next.js API proxy for BACKEND_URL on Render"
+git push origin main

@@ -35,7 +35,7 @@ NAV_MENU: list[dict] = [
                             {"id": "sec-alert-entry", "title": "Alert Entry", "level": 4},
                             {"id": "sec-ip-mapping", "title": "User Access IP Mapping", "level": 4},
                             {"id": "sec-emp-user-setup", "title": "Employee User Setup", "level": 4},
-                            {"id": "sec-basic-1", "title": "Basic Setup (1)", "level": 4},
+                            {"id": "sec-basic-1", "title": "Basic Setup (1)", "level": 4, "href": "/security/basic-setup-1"},
                             {"id": "sec-basic-2", "title": "Basic Setup (2)", "level": 4},
                             {"id": "sec-fiscal-year", "title": "Fiscal Year", "level": 4},
                         ],
