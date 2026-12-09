@@ -34,7 +34,4 @@ services:
       - key: NEXT_PUBLIC_API_URL
         value: /api/v1
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: ai-vat-backend
-          property: host
+        value: https://ai-vat-backend.onrender.com
