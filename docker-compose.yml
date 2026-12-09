@@ -13,32 +13,34 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   backend:
-    image: python:3.12-slim
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: ai_vat_backend
-    working_dir: /app
-    volumes:
-      - ./backend:/app
+    restart: unless-stopped
     env_file:
       - ./backend/.env
     environment:
       DB_HOST: db
     ports:
       - "8000:8000"
-    command: sh -c "pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     depends_on:
       - db
 
   frontend:
-    image: node:24-alpine
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: /api/v1
+        BACKEND_URL: http://backend:8000
     container_name: ai_vat_frontend
-    working_dir: /app
-    volumes:
-      - ./frontend:/app
+    restart: unless-stopped
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+      NEXT_PUBLIC_API_URL: /api/v1
+      BACKEND_URL: http://backend:8000
     ports:
       - "3000:3000"
-    command: sh -c "npm install && npm run dev"
     depends_on:
       - backend
 

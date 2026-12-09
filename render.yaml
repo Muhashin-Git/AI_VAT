@@ -1,0 +1,40 @@
+databases:
+  - name: ai-vat-db
+    plan: free
+    databaseName: ai_vat
+    user: ai_vat_user
+
+services:
+  - type: web
+    name: ai-vat-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-vat-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: CORS_ORIGINS
+        value: https://ai-vat-frontend.onrender.com
+
+  - type: web
+    name: ai-vat-frontend
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: /api/v1
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: ai-vat-backend
+          property: host

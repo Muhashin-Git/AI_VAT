@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     COOKIE_NAME: str = "ai_vat_token"
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
 
+    DATABASE_URL: str | None = None
     DB_NAME: str = "postgres"
     DB_USER: str = "postgres"
     DB_PASSWORD: str = ""
@@ -33,6 +34,13 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> str:
+        if self.DATABASE_URL:
+            url = self.DATABASE_URL.strip()
+            if url.startswith("postgres://"):
+                return url.replace("postgres://", "postgresql+psycopg://", 1)
+            if url.startswith("postgresql://"):
+                return url.replace("postgresql://", "postgresql+psycopg://", 1)
+            return url
         password = quote_plus(self.DB_PASSWORD)
         return (
             f"postgresql+psycopg://{self.DB_USER}:{password}"
