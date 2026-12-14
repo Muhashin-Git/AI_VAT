@@ -5,19 +5,26 @@ git add .
 git commit -m "Initial project upload"
 git remote add origin https://github.com/USERNAME/REPOSITORY.git
 git branch -M main
-git push -u origin main
+git push -u origin main --force
 
 
 ========== Future updates =========
 git add .
 git commit -m "Update project"
-git push
+git push origin main
 
 =========== Pull ===========
 git pull
 
 ========== For Live =============
-cd d:\Others\AI_VAT
+---------- First Time ------
+cd D:\GitHub_Projects\AI_VAT
+git add backend/Dockerfile backend/.dockerignore frontend/Dockerfile frontend/.dockerignore backend/app/core/config.py frontend/next.config.ts docker-compose.yml render.yaml
+git commit -m "Add Dockerfiles and Render free cloud deployment blueprint"
+git push origin main
+
+----------- After Firt Time ----------
+cd D:\GitHub_Projects\AI_VAT
 git add frontend/src/app/api/v1/[...path]/route.ts frontend/next.config.ts render.yaml
 git commit -m "Use runtime Next.js API proxy for BACKEND_URL on Render"
 git push origin main

@@ -15,7 +15,7 @@ AI_VAT/
 
 ### 1. Backend (FastAPI)
 ```powershell
-cd d:\Others\AI_VAT\backend
+cd D:\GitHub_Projects\AI_VAT\backend
 ..\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
 ```
 - API Docs (Swagger): `http://localhost:8000/docs`
@@ -23,7 +23,7 @@ cd d:\Others\AI_VAT\backend
 
 ### 2. Frontend (Next.js)
 ```powershell
-cd d:\Others\AI_VAT\frontend
+cd D:\GitHub_Projects\AI_VAT\frontend
 npm run dev
 ```
 - Web App: `http://localhost:3000`
