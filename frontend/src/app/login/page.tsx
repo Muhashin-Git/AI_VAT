@@ -45,12 +45,12 @@ export default function LoginPage() {
     apiFetch<Branch[]>("/auth/branches")
       .then((list) => {
         setBranches(list);
-        setError((prev) => (prev?.includes("FastAPI backend") ? null : prev));
+        setError((prev) => (prev?.includes("backend API") ? null : prev));
       })
       .catch(() => {
         setBranchesFailed(true);
         setError(
-          "Could not reach the FastAPI backend. Make sure the API server is running on port 8000."
+          "Could not reach the backend API. If hosted on Render free tier, the server may still be waking up — please click Retry in a moment."
         );
       })
       .finally(() => {
@@ -94,7 +94,7 @@ export default function LoginPage() {
         if (!cancelled) {
           setBranchesFailed(true);
           setError(
-            "Could not reach the FastAPI backend. Make sure the API server is running on port 8000."
+            "Could not reach the backend API. If hosted on Render free tier, the server may still be waking up — please click Retry in a moment."
           );
         }
       })

@@ -27,6 +27,9 @@ class Base(DeclarativeBase):
 
 
 def get_db() -> Generator[Session, None, None]:
+    from app.core.init_db import ensure_db_initialized
+
+    ensure_db_initialized()
     db = SessionLocal()
     try:
         yield db

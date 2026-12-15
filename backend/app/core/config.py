@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     DB_HOST: str = "localhost"
     DB_PORT: int = 5432
 
+    DEFAULT_ADMIN_USERNAME: str = "admin"
+    DEFAULT_ADMIN_PASSWORD: str = "Admin@123"
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
@@ -36,6 +39,9 @@ class Settings(BaseSettings):
     def database_url(self) -> str:
         if self.DATABASE_URL:
             url = self.DATABASE_URL.strip()
+            if url.lower().startswith("psql "):
+                url = url[5:].strip()
+            url = url.strip("'\"")
             if url.startswith("postgres://"):
                 return url.replace("postgres://", "postgresql+psycopg://", 1)
             if url.startswith("postgresql://"):

@@ -36,43 +36,64 @@ async function proxyRequest(
     }
   });
 
-  const hasBody = !["GET", "HEAD"].includes(request.method.toUpperCase());
+  const method = request.method.toUpperCase();
+  const hasBody = !["GET", "HEAD"].includes(method);
   const body = hasBody ? await request.arrayBuffer() : undefined;
+  const maxAttempts = hasBody ? 1 : 3;
 
-  try {
-    const upstream = await fetch(targetUrl, {
-      method: request.method,
-      headers: forwardHeaders,
-      body: body && body.byteLength > 0 ? body : undefined,
-      redirect: "manual",
-    });
+  let lastError: unknown = null;
 
-    const responseHeaders = new Headers();
-    upstream.headers.forEach((value, key) => {
-      const lower = key.toLowerCase();
-      if (!HOP_BY_HOP_HEADERS.has(lower) && lower !== "set-cookie") {
-        responseHeaders.set(key, value);
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const upstream = await fetch(targetUrl, {
+        method: request.method,
+        headers: forwardHeaders,
+        body: body && body.byteLength > 0 ? body : undefined,
+        redirect: "manual",
+      });
+
+      if (
+        !hasBody &&
+        attempt < maxAttempts &&
+        (upstream.status === 502 || upstream.status === 503 || upstream.status === 504)
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+        continue;
       }
-    });
 
-    const setCookies = upstream.headers.getSetCookie?.() ?? [];
-    for (const cookie of setCookies) {
-      responseHeaders.append("set-cookie", cookie);
+      const responseHeaders = new Headers();
+      upstream.headers.forEach((value, key) => {
+        const lower = key.toLowerCase();
+        if (!HOP_BY_HOP_HEADERS.has(lower) && lower !== "set-cookie") {
+          responseHeaders.set(key, value);
+        }
+      });
+
+      const setCookies = upstream.headers.getSetCookie?.() ?? [];
+      for (const cookie of setCookies) {
+        responseHeaders.append("set-cookie", cookie);
+      }
+
+      return new NextResponse(upstream.body, {
+        status: upstream.status,
+        statusText: upstream.statusText,
+        headers: responseHeaders,
+      });
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+        continue;
+      }
     }
-
-    return new NextResponse(upstream.body, {
-      status: upstream.status,
-      statusText: upstream.statusText,
-      headers: responseHeaders,
-    });
-  } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "Failed to reach backend service";
-    return NextResponse.json(
-      { detail: `Backend proxy error: ${message}` },
-      { status: 502 }
-    );
   }
+
+  const message =
+    lastError instanceof Error ? lastError.message : "Failed to reach backend service";
+  return NextResponse.json(
+    { detail: `Backend proxy error: ${message}` },
+    { status: 502 }
+  );
 }
 
 export const GET = proxyRequest;
