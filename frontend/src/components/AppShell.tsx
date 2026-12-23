@@ -36,6 +36,15 @@ export function useAppShell() {
 
 type ThemeMode = "bengal-emerald" | "light";
 
+function getUserInitials(fullName?: string, userName?: string): string {
+  const source = (fullName || userName || "U").trim();
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase();
+}
+
 function collectAllBranchIds(items: NavMenuItem[]): string[] {
   const ids: string[] = [];
   for (const item of items) {
@@ -265,6 +274,9 @@ export function AppShell({
   const [dynamicBreadcrumb, setDynamicBreadcrumb] = useState<string | null>(null);
 
   const [theme, setTheme] = useState<ThemeMode>("bengal-emerald");
+  const [signingOut, setSigningOut] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuRef = useRef<HTMLDivElement | null>(null);
 
   const [toastMsg, setToastMsg] = useState("");
   const [toastVisible, setToastVisible] = useState(false);
@@ -364,8 +376,31 @@ export function AppShell({
     });
   }
 
-  function handleToggleTheme() {
-    const nextTheme: ThemeMode = theme === "light" ? "bengal-emerald" : "light";
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    function handleOutsideClick(e: MouseEvent) {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(e.target as Node)
+      ) {
+        setProfileMenuOpen(false);
+      }
+    }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setProfileMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [profileMenuOpen]);
+
+  function handleSetTheme(nextTheme: ThemeMode) {
+    if (nextTheme === theme) return;
     setTheme(nextTheme);
     if (nextTheme === "light") {
       document.documentElement.setAttribute("data-theme", "light");
@@ -380,9 +415,28 @@ export function AppShell({
     );
   }
 
+  function handleToggleTheme() {
+    handleSetTheme(theme === "light" ? "bengal-emerald" : "light");
+  }
+
   async function handleLogout() {
-    await apiFetch("/auth/logout", { method: "POST" }).catch(() => null);
-    router.replace("/login?signed_out=1");
+    if (signingOut) return;
+    setSigningOut(true);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+    try {
+      await apiFetch("/auth/logout", {
+        method: "POST",
+        signal: controller.signal,
+      });
+    } catch {
+      // Always redirect to login even if the logout request times out or fails
+    } finally {
+      clearTimeout(timeoutId);
+      window.location.replace("/login?signed_out=1");
+    }
   }
 
   const { filtered: visibleMenu, expandedIds: searchExpandedIds } = useMemo(
@@ -585,10 +639,57 @@ export function AppShell({
           </nav>
 
           <div className="sidebar-footer">
-            <div className="sidebar-status">
-              <div className="status-dot" aria-hidden="true" />
-              <span>NBR Act 2012 &middot; Co #{user?.company_no ?? 1}</span>
-            </div>
+            <button
+              type="button"
+              className={`sidebar-signout-btn${signingOut ? " is-loading" : ""}`}
+              onClick={handleLogout}
+              disabled={signingOut}
+              title={signingOut ? "Signing out..." : "Sign Out"}
+              aria-label={signingOut ? "Signing out" : "Sign Out"}
+            >
+              <span className="signout-top-accent" aria-hidden="true" />
+
+              <span className="signout-icon-wrap" aria-hidden="true">
+                {signingOut ? (
+                  <span className="signout-spinner" />
+                ) : (
+                  <svg
+                    className="signout-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline className="signout-arrow" points="16 17 21 12 16 7" />
+                    <line className="signout-arrow" x1="21" y1="12" x2="9" y2="12" />
+                  </svg>
+                )}
+              </span>
+
+              <span className="signout-text">
+                <span className="signout-label">
+                  {signingOut ? "Signing Out..." : "Sign Out"}
+                </span>
+              </span>
+
+              <span className="signout-arrow-pill" aria-hidden="true">
+                <svg
+                  className="signout-chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="13 6 19 12 13 18" />
+                </svg>
+              </span>
+            </button>
           </div>
         </aside>
 
@@ -619,58 +720,74 @@ export function AppShell({
               </div>
             </div>
 
-            <div className="topbar-meta">
-              <span className="meta-chip branch" title={user?.branch_name || "Active Branch"}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 21h18" />
-                  <path d="M5 21V7l8-4v18" />
-                  <path d="M19 21V11l-6-4" />
-                </svg>
-                <span className="meta-chip-text">{user?.branch_name}</span>
-              </span>
-            </div>
-
-            <div className="topbar-right">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={theme === "light"}
-                aria-label={
-                  theme === "light"
-                    ? "Switch to Bengal Emerald mode"
-                    : "Switch to Light mode"
-                }
-                title={
-                  theme === "light"
-                    ? "Switch to Bengal Emerald"
-                    : "Switch to Light Mode"
-                }
-                className={`theme-mode-switch${theme === "light" ? " is-light" : ""}`}
-                onClick={handleToggleTheme}
+            <div className="topbar-utility-bar">
+              <div
+                className="branch-pill"
+                title={user?.branch_name || "Active Branch"}
               >
-                <span className="theme-switch-label">
-                  {theme === "light" ? "Light Mode" : "Bengal Emerald"}
+                <span className="branch-icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+                  </svg>
+                  <span className="branch-live-dot" />
                 </span>
-                <span className="theme-switch-track" aria-hidden="true">
+                <span className="branch-copy">
+                  <span className="branch-kicker">Active Branch</span>
+                  <span className="branch-name">{user?.branch_name}</span>
+                </span>
+              </div>
+
+              <span className="topbar-sep branch-sep" aria-hidden="true" />
+
+              <div
+                className="theme-segmented"
+                role="group"
+                aria-label="Appearance theme"
+              >
+                <span
+                  className={`theme-seg-thumb${theme === "light" ? " is-light" : ""}`}
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  className={`theme-seg-btn${theme === "bengal-emerald" ? " is-active" : ""}`}
+                  aria-pressed={theme === "bengal-emerald"}
+                  aria-label="Bengal Emerald Mode"
+                  onClick={() => handleSetTheme("bengal-emerald")}
+                  title="Bengal Emerald Mode"
+                >
                   <svg
-                    className="theme-switch-icon moon"
+                    className="theme-seg-icon moon"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2.1"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                   </svg>
+                </button>
+                <button
+                  type="button"
+                  className={`theme-seg-btn${theme === "light" ? " is-active" : ""}`}
+                  aria-pressed={theme === "light"}
+                  aria-label="Light Mode"
+                  onClick={() => handleSetTheme("light")}
+                  title="Light Mode"
+                >
                   <svg
-                    className="theme-switch-icon sun"
+                    className="theme-seg-icon sun"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2.1"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
                     <circle cx="12" cy="12" r="4" />
                     <line x1="12" y1="2" x2="12" y2="4.5" />
@@ -682,33 +799,125 @@ export function AppShell({
                     <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
                     <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
                   </svg>
-                  <span className="theme-switch-thumb" />
-                </span>
-              </button>
-
-              <div
-                className="user-chip"
-                title={`Employee #${user?.employee_no} (${user?.user_name})`}
-              >
-                <div className="user-avatar">
-                  {(user?.full_name || user?.user_name || "U").slice(0, 2)}
-                </div>
-                <div className="user-info">
-                  <span className="user-name">{user?.full_name}</span>
-                  <span className="user-sub">
-                    ID #{user?.employee_no} &middot; {user?.user_name}
-                  </span>
-                </div>
+                </button>
               </div>
 
-              <button type="button" className="btn-logout" onClick={handleLogout}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
-                <span>Sign Out</span>
-              </button>
+              <span className="topbar-sep" aria-hidden="true" />
+
+              <div className="user-menu-wrap" ref={profileMenuRef}>
+                <button
+                  type="button"
+                  className={`user-profile-trigger${profileMenuOpen ? " is-open" : ""}`}
+                  onClick={() => setProfileMenuOpen((prev) => !prev)}
+                  aria-expanded={profileMenuOpen}
+                  aria-haspopup="menu"
+                  title={`${user?.full_name || "User"} (ID #${user?.employee_no} · ${user?.user_name})`}
+                >
+                  <span className="user-avatar-box" aria-hidden="true">
+                    {getUserInitials(user?.full_name, user?.user_name)}
+                    <span className="user-presence-dot" />
+                  </span>
+                  <span className="user-info">
+                    <span className="user-name">{user?.full_name}</span>
+                    <span className="user-sub-row">
+                      <span className="user-id-tag">#{user?.employee_no}</span>
+                      <span className="user-handle">{user?.user_name}</span>
+                    </span>
+                  </span>
+                  <svg
+                    className="user-chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                {profileMenuOpen && (
+                  <div className="user-popover" role="menu" aria-label="Account menu">
+                    <div className="user-popover-stripe" aria-hidden="true">
+                      <span className="stripe-green" />
+                      <span className="stripe-crimson" />
+                    </div>
+
+                    <div className="user-popover-head">
+                      <div className="user-popover-avatar" aria-hidden="true">
+                        {getUserInitials(user?.full_name, user?.user_name)}
+                      </div>
+                      <div className="user-popover-identity">
+                        <div className="user-popover-name">{user?.full_name}</div>
+                        <div className="user-popover-handle">@{user?.user_name}</div>
+                      </div>
+                      <span className="user-popover-status">Active</span>
+                    </div>
+
+                    <div className="user-popover-grid">
+                      <div className="user-popover-stat">
+                        <span>Employee ID</span>
+                        <strong>#{user?.employee_no}</strong>
+                      </div>
+                      <div className="user-popover-stat">
+                        <span>Company</span>
+                        <strong>Co #{user?.company_no ?? 1}</strong>
+                      </div>
+                      <div className="user-popover-stat full">
+                        <span>Active Branch</span>
+                        <strong>{user?.branch_name}</strong>
+                      </div>
+                    </div>
+
+                    <div className="user-popover-actions">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="user-popover-action"
+                        onClick={() => {
+                          handleToggleTheme();
+                          setProfileMenuOpen(false);
+                        }}
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="4" />
+                          <path d="M12 2v2" />
+                          <path d="M12 20v2" />
+                          <path d="m4.93 4.93 1.41 1.41" />
+                          <path d="m17.66 17.66 1.41 1.41" />
+                          <path d="M2 12h2" />
+                          <path d="M20 12h2" />
+                          <path d="m6.34 17.66-1.41 1.41" />
+                          <path d="m19.07 4.93-1.41 1.41" />
+                        </svg>
+                        <span>
+                          Switch to {theme === "light" ? "Bengal Emerald" : "Light Mode"}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="user-popover-action danger"
+                        disabled={signingOut}
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          handleLogout();
+                        }}
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                          <polyline points="16 17 21 12 16 7" />
+                          <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                        <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </header>
 

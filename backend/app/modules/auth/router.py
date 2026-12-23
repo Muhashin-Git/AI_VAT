@@ -90,7 +90,13 @@ def login(
 @router.post("/logout")
 def logout(response: Response) -> dict[str, str]:
     settings = get_settings()
-    response.delete_cookie(key=settings.COOKIE_NAME, path="/")
+    response.delete_cookie(
+        key=settings.COOKIE_NAME,
+        path="/",
+        httponly=True,
+        samesite="lax",
+        secure=not settings.DEBUG,
+    )
     return {"message": "Signed out successfully."}
 
 
